@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mini Kanban Board
 
-## Getting Started
+A Trello-like Kanban board built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS 4**. Manage tasks across workflow stages with drag-and-drop support, persistent storage, and a polished UI.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![React](https://img.shields.io/badge/React-19-blue?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?logo=tailwindcss)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Features
+
+### Core
+- **Create Cards** — Add tasks with title and description; new cards land in the Pending column
+- **View Board** — Three columns: Pending, In Progress, Completed
+- **Move Cards** — Drag & drop cards between columns or reorder within a column
+- **Edit Cards** — Inline edit title and description via modal
+- **Delete Cards** — Delete with an inline confirmation prompt (no browser alerts)
+
+### Bonus
+- **Drag & Drop** — Powered by `@hello-pangea/dnd` for smooth cross-column and intra-column reordering
+- **Data Persistence** — Tasks are saved to `localStorage` via Zustand's `persist` middleware
+- **Search / Filter** — Real-time search across task titles and descriptions
+- **Loading Skeletons** — Skeleton UI while the store hydrates from localStorage
+- **Responsive Design** — Works on mobile, tablet, and desktop
+- **Timestamps** — Each card shows relative creation time (e.g. "5m ago")
+
+## 🏗️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| UI | React 19 (Functional Components) |
+| Language | TypeScript |
+| Styling | Tailwind CSS 4 |
+| State Management | Zustand (with localStorage persistence) |
+| Drag & Drop | @hello-pangea/dnd |
+| Icons | Lucide React |
+
+## 📁 Project Structure
+
+```
+src/
+├── app/
+│   ├── globals.css          # Global styles & Tailwind import
+│   ├── layout.tsx           # Root layout (Server Component)
+│   ├── page.tsx             # Home page (renders Board)
+│   └── global-error.tsx     # Global error boundary
+├── components/
+│   └── kanban/
+│       ├── Board.tsx        # Main board with DnD context & search
+│       ├── Column.tsx       # Droppable column component
+│       ├── TaskCard.tsx     # Draggable task card component
+│       └── TaskModal.tsx    # Create/Edit task modal
+├── store/
+│   └── kanbanStore.ts       # Zustand store with persist middleware
+└── types/
+    └── kanban.ts            # TypeScript type definitions
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Getting Started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Prerequisites
+- Node.js 20+ 
+- npm 10+
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Installation
 
-## Learn More
+```bash
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/mini-kanban-board.git
+cd mini-kanban-board
 
-To learn more about Next.js, take a look at the following resources:
+# Install dependencies
+npm install
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Start the development server
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Deploy on Vercel
+### Build for Production
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+npm start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🧩 Architecture Decisions
+
+- **Server & Client Components** — `layout.tsx` is a Server Component handling metadata and fonts. `Board.tsx` and its children are Client Components (marked with `"use client"`) since they use React hooks and browser APIs.
+- **Zustand + Persist** — Lightweight state management with automatic `localStorage` persistence. A hydration guard prevents SSR/client mismatches.
+- **@hello-pangea/dnd** — A maintained fork of `react-beautiful-dnd` with full React 19 compatibility.
+- **Inline Delete Confirmation** — Instead of `window.confirm()`, the card shows an inline confirmation UI for a better UX.
+
+## 📄 License
+
+MIT
